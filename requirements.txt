@@ -1,0 +1,18 @@
+# Requirements for AI Health Risk Predictor
+
+## Machine Learning Dependencies
+- scikit-learn
+- pandas
+- numpy
+- matplotlib
+- seaborn
+
+## API Dependencies
+- Flask
+- Flask-RESTful
+- requests
+
+## Frontend Dependencies
+- flask-cors
+- jinja2
+- Bootstrap
