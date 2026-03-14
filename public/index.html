@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Health Risk Predictor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #818cf8;
+    }
+    .logo svg {
+      width: 32px;
+      height: 32px;
+    }
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #818cf8;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #818cf8, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+    .status-card {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    .status-card h2 {
+      font-size: 1.1rem;
+      color: #818cf8;
+      margin-bottom: 1rem;
+    }
+    .status-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+    }
+    .status-item:last-child {
+      border-bottom: none;
+    }
+    .status-label {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+    .status-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .status-online {
+      color: #4ade80;
+    }
+    .status-model {
+      color: #facc15;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 2rem;
+      background: #6366f1;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #4f46e5;
+    }
+    #api-result {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #a78bfa;
+      display: none;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+      margin-top: 3rem;
+    }
+    .feature-card {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: left;
+    }
+    .feature-card h3 {
+      color: #818cf8;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      color: #64748b;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #475569;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(99, 102, 241, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+      HealthGuard AI
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="#features">Features</a>
+      <a href="#status">Status</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>AI Health Risk Predictor</h1>
+      <p>
+        Leveraging machine learning models including Random Forest and XGBoost
+        to predict and assess health risks with high accuracy.
+      </p>
+      <button class="btn" onclick="checkApi()">Check API Status</button>
+      <div id="api-result"></div>
+    </div>
+
+    <div class="status-card" id="status">
+      <h2>System Status</h2>
+      <div class="status-item">
+        <span class="status-label">Frontend</span>
+        <span class="status-value status-online">Online</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">API Endpoint</span>
+        <span class="status-value status-online">Available</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">ML Models</span>
+        <span class="status-value status-model">Random Forest &amp; XGBoost</span>
+      </div>
+    </div>
+
+    <div class="features" id="features">
+      <div class="feature-card">
+        <h3>Random Forest</h3>
+        <p>Ensemble learning method using multiple decision trees for robust predictions with hyperparameter tuning via GridSearchCV.</p>
+      </div>
+      <div class="feature-card">
+        <h3>XGBoost</h3>
+        <p>Gradient boosting framework optimized for speed and performance, tuned with cross-validation for best accuracy.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Feature Analysis</h3>
+        <p>Automatic feature importance visualization to understand which health factors contribute most to risk predictions.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 HealthGuard AI &mdash; AI Health Risk Predictor
+  </footer>
+
+  <script>
+    async function checkApi() {
+      const resultEl = document.getElementById('api-result');
+      resultEl.style.display = 'block';
+      resultEl.textContent = 'Checking API...';
+      try {
+        const response = await fetch('/api');
+        const data = await response.json();
+        resultEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        resultEl.textContent = 'API response: ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
